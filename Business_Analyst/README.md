@@ -63,3 +63,7 @@ flowchart LR
   backlog --> release["08 Lo trinh"]
   release --> gates["09 Ready va Done"]
 ```
+
+## Bộ tài liệu sàn thương mại điện tử
+
+Đặc tả đích cho sàn (theme sàn thuộc một workspace, pilot GZV Dev Market, `dev-store.gzv.one`) nằm ở thư mục riêng, viết 2026-12-14: [san-thuong-mai-dien-tu](../san-thuong-mai-dien-tu/README.md). Gồm mô hình kinh doanh, vai trò và phân quyền, sitemap và wireframe, luồng nghiệp vụ, kiến trúc dữ liệu mục tiêu, tổ chức và Agile/Scrum, KPI và rủi ro. Phần mô tả mã hiện có của sàn vẫn ở [flows/marketplace.md](./flows/marketplace.md) và epic E1, E4 của [07](./07-product-backlog.md).
