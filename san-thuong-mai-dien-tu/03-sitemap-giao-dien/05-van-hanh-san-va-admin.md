@@ -22,7 +22,7 @@ Sàn
  └─ Cài đặt sàn            (hoa hồng mặc định, chu kỳ đối soát, phương thức thanh toán, vận chuyển)
 ```
 
-**Tab Tài khoản web** (đã có trong workspace) là nơi chủ workspace quản lý các loại user của website: Buyer, Seller, Affiliate, Đối tác. Lọc theo vai trò, xem hồ sơ, khóa, đặt lại, xem shop và thành viên shop. Tab này **chỉ liệt kê tài khoản của workspace đang mở**, không bao giờ hiện shop của nơi khác.
+**Tab Tài khoản web** (đã có trong workspace) là nơi chủ workspace quản lý các loại user của website: Buyer, Seller, Affiliate, Đối tác. Lọc theo vai trò, xem hồ sơ, khóa, đặt lại, xem shop và thành viên shop. Tab này **chỉ liệt kê tài khoản của workspace đang mở**, không bao giờ hiện shop của nơi khác. **[Hiện có]** từ 14/12 (#444): tab Người bán chỉ thấy shop của workspace sở hữu sàn.
 
 ### Wireframe: Duyệt người bán
 
@@ -48,7 +48,7 @@ Sàn
 | Mục | Chức năng |
 | --- | --- |
 | Workspace và theme | Danh sách workspace, theme sở hữu, trạng thái, gói, tên miền, ngày tạo |
-| Sàn theo workspace | Với mỗi workspace có theme sàn: số shop, đơn, GMV, khiếu nại, cờ bất thường. **Không có số liệu "sàn chung"** |
+| Sàn theo workspace **[Hiện có một phần]**: `/admin/market` có tab "Các sàn" bật tắt từng sàn (có nhật ký), tab "Đối tác", duyệt shop theo mã shop (#462) | Với mỗi workspace có theme sàn: số shop, đơn, GMV, khiếu nại, cờ bất thường. **Không có số liệu "sàn chung"** |
 | Tài khoản web | Tra theo email, SĐT, trên mọi workspace, chỉ để hỗ trợ. Truy cập chi tiết ghi nhật ký |
 | Nhật ký kiểm toán | Tìm theo workspace, hành động, người, thời gian. Xuất |
 | Khóa khẩn cấp | Khóa shop, khóa sàn, khóa tài khoản. Lý do bắt buộc. Báo cho chủ workspace |

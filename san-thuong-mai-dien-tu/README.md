@@ -16,14 +16,21 @@ Bổ sung cho bộ [Business_Analyst](../Business_Analyst/README.md). Bộ đó 
 
 ## Hiện trạng ngắn (không tô hồng)
 
+Cập nhật 2026-12-14 sau khi merge và deploy production các PR #428, #441, #444, #449, #450, #455, #462 của `gzv-suite`. Chi tiết ở [05.3](./05-kien-truc-du-lieu-muc-tieu/03-lo-trinh-chuyen-doi.md).
+
 | Việc | Trạng thái 2026-12-14 | Nguồn |
 | --- | --- | --- |
-| `dev-store.gzv.one` chạy theme `gzv-market` của workspace GZV Dev Market | Có (HTTP 200 ngày 13/12: `/`, `/gio-hang`, `/login`, `/profile`). Catalog trống | ghi chú pilot 13/12 |
-| `dev-store.gzv.one/portal` | Lỗi 404, đang tìm nguyên nhân | báo cáo của anh Long |
-| Dữ liệu sàn `mkt_*` | Là sàn **chung cả nền tảng**, mỗi shop là một tenant, một operator cấu hình chung. Chưa gán operator trên production. **Lệch** với mô hình trên | đọc mã và kiểm tra 1 lần có phép |
-| Kênh người bán đã merge 13/12 | Làm theo mô hình `mkt_*` cũ, đang tắt, chưa ảnh hưởng live. Phải làm lại theo [05](./05-kien-truc-du-lieu-muc-tieu/03-lo-trinh-chuyen-doi.md) | PR đã merge |
-| Shop mẫu và shop test trong `mkt_sellers` (5 shop) | Chủ sở hữu đã quyết **xóa hẳn**. Chỉ xóa sau khi sao lưu và qua change control | [05/03](./05-kien-truc-du-lieu-muc-tieu/03-lo-trinh-chuyen-doi.md) |
-| `store.gzv.one` | Một website bán **một kho** của một workspace, qua `/api/public/storefront`. Không phải sàn nhiều shop | quan sát và mã |
+| Sàn thuộc một workspace | **Có.** Bảng `mkt_marketplaces` (khóa `owner_tenant_id`). Dữ liệu sàn mang `owner_tenant_id`. Không còn sàn chung cả nền tảng | #444 |
+| Shop không phải tenant | **Có.** `mkt_sellers.id` là khóa riêng, `seller_id` trên 29 bảng con, 18 hàm SQL theo `seller_id` | #449 |
+| Vai trò trong shop | **Có ở dữ liệu và API.** `mkt_shop_members`: Quản lý tổng, Quản lý, Nhân viên, quyền chi tiết, cờ xem giá vốn | #450 |
+| `dev-store.gzv.one` | Chạy **chế độ sàn** của theme `gzv-market` cho GZV Dev Market. 3 shop demo: Phin & Lá, Mộc Lụa, Da Sơn. API `/api/public/market/storefront`, `/checkout`. VietQR về workspace chủ sàn | #450, #455 |
+| Người bán tự phục vụ | API `/api/public/market/seller/manage`: mở shop, gửi sản phẩm và SKU, nhân viên, đăng ký affiliate và đối tác (đều chờ duyệt). Form "Mở shop" ở `/seller`. Cờ `market.theme-sellers` chỉ bật cho GZV Dev Market | #462 |
+| Duyệt và kiểm soát | `/admin/market` duyệt theo mã shop, tab "Các sàn" (bật tắt từng sàn, có nhật ký), tab "Đối tác". Tab Người bán trong CRM chỉ thấy shop của workspace mình | #444, #462 |
+| `dev-store.gzv.one/portal` | Hết 404 | #428 |
+| Shop mẫu và shop test (5 shop) | **Đã xóa hẳn** có sao lưu. Script E2E dọn dữ liệu test trong giao dịch | #441 |
+| `store.gzv.one` | Không đổi: một kho, `/api/public/storefront`. Hồi quy COD đạt | kiểm 14/12 |
+| Kiểm thử | E2E dev-store qua HTTP và DB 39/39 đạt. **Chưa kiểm bằng trình duyệt thật** | kiểm 14/12 |
+| Còn thiếu trên theme | Form đăng ký đối tác, trang sản phẩm của người bán, trang nhân viên shop (đang làm). Tiền và sau bán (sổ cái, đối soát, rút tiền, đổi trả) chưa làm | 05.3 |
 | Dashboard `dev-store.gzv.one/admin` cho quản trị kinh doanh | **Hoãn**, làm sau khi xong luồng sàn | quyết định 14/12 |
 
 ## Nhãn trạng thái dùng trong bộ này

@@ -4,10 +4,10 @@ Mã epic `SAN-xx` để tránh trùng E1, E4 của [07 — Product backlog](../.
 
 | Epic | Tên | Nội dung chính | Ưu tiên | GĐ |
 | --- | --- | --- | --- | --- |
-| **SAN-00** | Sửa nền móng | Sửa mô hình dữ liệu theo workspace ([05.3](../05-kien-truc-du-lieu-muc-tieu/03-lo-trinh-chuyen-doi.md)). Sửa 404 `/portal`. Dọn shop mẫu và test. Làm lại kênh người bán cũ | M | 0 |
+| **SAN-00** | Sửa nền móng | Sửa mô hình dữ liệu theo workspace ([05.3](../05-kien-truc-du-lieu-muc-tieu/03-lo-trinh-chuyen-doi.md)). Sửa 404 `/portal`. Dọn shop mẫu và test. Làm lại kênh người bán cũ. **Phần lớn xong 14/12** (#428, #441, #444, #449, #450, #455, #462); còn giao diện theme và kiểm bằng trình duyệt | M | 0 |
 | **SAN-01** | Danh tính và vai trò | Vai trò trên tài khoản web, đăng ký, đăng nhập, đặt lại mật khẩu, khóa | M | 1 |
-| **SAN-02** | Đăng ký và duyệt người bán | Hồ sơ, giấy tờ, kiểm tra tự động, hàng đợi duyệt, hạng shop | M | 1 |
-| **SAN-03** | Thành viên shop | Quản lý tổng, Quản lý, Nhân viên, khóa quyền, ẩn giá vốn, nhật ký | M | 1 |
+| **SAN-02** | Đăng ký và duyệt người bán | Hồ sơ, giấy tờ, kiểm tra tự động, hàng đợi duyệt, hạng shop. **Một phần 14/12** (#462): mở shop chờ duyệt, duyệt theo mã shop ở `/admin/market`. Chưa có giấy tờ, kiểm tra tự động, hạng shop | M | 1 |
+| **SAN-03** | Thành viên shop | Quản lý tổng, Quản lý, Nhân viên, khóa quyền, ẩn giá vốn, nhật ký. **Dữ liệu và API có 14/12** (#450, #462), giao diện theme đang làm | M | 1 |
 | **SAN-04** | Catalog | Danh mục, thuộc tính, sản phẩm, SKU, phiên bản, duyệt, nhập Sheet và Excel | M | 1 |
 | **SAN-05** | Gian hàng và giao diện mua | Trang chủ, danh mục, tìm kiếm, chi tiết, trang shop, giỏ, trang lỗi. Chỉnh bằng bộ chỉnh sửa | M | 1 |
 | **SAN-06** | Đặt hàng và thanh toán | Đơn mẹ và con, giữ tồn, COD, VietQR, tra cứu, hủy | M | 1–2 |
@@ -30,11 +30,11 @@ Mã epic `SAN-xx` để tránh trùng E1, E4 của [07 — Product backlog](../.
 
 ### SAN-00 — Sửa nền móng
 
-- **SAN-00-S1** Là chủ sản phẩm, tôi muốn tab Tài khoản web chỉ thấy tài khoản của workspace đang mở.
+- **SAN-00-S1** **[Xong 14/12, #444]** Là chủ sản phẩm, tôi muốn tab Tài khoản web chỉ thấy tài khoản của workspace đang mở.
   - Given hai workspace, When mở tab ở workspace A, Then không thấy shop hoặc tài khoản của B.
-- **SAN-00-S2** Là người vận hành, tôi muốn `/portal` không còn 404.
+- **SAN-00-S2** **[Xong 14/12, #428]** Là người vận hành, tôi muốn `/portal` không còn 404.
   - Given dev-store, When mở `/portal`, Then chuyển tới `webservice.gzv.one/workspace` hoặc hiện trang hướng dẫn sửa được.
-- **SAN-00-S3** Là chủ sản phẩm, tôi muốn xóa shop mẫu và test sau khi sao lưu.
+- **SAN-00-S3** **[Xong 14/12, có sao lưu; #441 dọn test trong giao dịch]** Là chủ sản phẩm, tôi muốn xóa shop mẫu và test sau khi sao lưu.
   - Given danh sách xác nhận, When chạy dọn, Then số dòng bị xóa khớp danh sách và nhật ký ghi lại.
 
 ### SAN-02 — Duyệt người bán

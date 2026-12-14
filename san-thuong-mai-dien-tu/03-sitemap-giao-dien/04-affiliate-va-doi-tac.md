@@ -1,5 +1,7 @@
 # 03.4 — Affiliate và đối tác
 
+> **Hiện trạng 2026-12-14:** tài khoản web đăng ký được vai trò affiliate và đối tác vận hành qua API (chờ duyệt, lưu ở `customer_account_roles`). Platform admin duyệt hoặc khóa đối tác ở `/admin/market` tab "Đối tác". Form đăng ký đối tác trên theme chưa có. Các cổng dưới đây là **[Mục tiêu]**.
+
 ## Cổng affiliate `/affiliate` **[Giai đoạn 3]**
 
 | Trang | Nội dung |

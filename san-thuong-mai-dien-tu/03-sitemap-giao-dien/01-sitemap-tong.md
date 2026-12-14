@@ -1,6 +1,6 @@
 # 03.1 — Sitemap tổng
 
-Domain pilot: `dev-store.gzv.one`. Đường dẫn dưới đây là **[Mục tiêu]**, trừ những trang đánh dấu **[Hiện có]** (theme `gzv-market` đã có và chạy ở pilot: `/`, `/gio-hang`, `/login`, `/profile`, và các trang `san-pham`, `chi-tiet-san-pham`, `gian-hang`, `tai-khoan` trong file theme). Tên đường dẫn có thể đổi khi đụng quy ước routing của gzv-suite, nhưng **cấu trúc** giữ nguyên.
+Domain pilot: `dev-store.gzv.one`. Đường dẫn dưới đây là **[Mục tiêu]**, trừ những trang đánh dấu **[Hiện có]** (theme `gzv-market` đã có và chạy ở pilot: `/`, `/gio-hang`, `/login`, `/profile`, và các trang `san-pham`, `chi-tiet-san-pham`, `gian-hang`, `tai-khoan` trong file theme). Cập nhật 2026-12-14: dev-store chạy **chế độ sàn** (dữ liệu nhiều shop qua `/api/public/market/storefront`, đặt hàng qua `/api/public/market/checkout`), store.gzv.one vẫn chế độ một shop. Tên đường dẫn có thể đổi khi đụng quy ước routing của gzv-suite, nhưng **cấu trúc** giữ nguyên.
 
 ```mermaid
 flowchart LR
@@ -20,7 +20,8 @@ flowchart LR
   CO --> OK["Dat thanh cong /dat-hang-thanh-cong"]
   OK --> TRA["Tra cuu don /tra-cuu-don"]
   HOME --> ACC["Tai khoan /tai-khoan"]
-  HOME --> KNB["Kenh nguoi ban /kenh-nguoi-ban"]
+  HOME --> SL["Mo shop /seller: da co"]
+  SL --> KNB["Kenh nguoi ban /kenh-nguoi-ban"]
   HOME --> AFF["Affiliate /affiliate"]
   HOME --> DT["Doi tac /doi-tac"]
 ```
@@ -47,10 +48,11 @@ flowchart LR
 | Tài khoản | `/login`, `/dang-ky`, `/quen-mat-khau` | Vào và tạo tài khoản web | **[Hiện có]** `/login` |
 | | `/profile`, `/tai-khoan/*` | Hồ sơ, đơn, địa chỉ, voucher | **[Hiện có]** `/profile` |
 | Người bán | `/dang-ky-nguoi-ban` | Nộp hồ sơ mở shop | [Giai đoạn 1] |
-| | `/kenh-nguoi-ban/*` | Kênh người bán | [Giai đoạn 1 đến 3] |
+| | `/seller` | Form "Mở shop" (chờ duyệt), lối vào người bán trên theme | **[Hiện có]** từ 14/12 (#462), chưa kiểm bằng trình duyệt |
+| | `/kenh-nguoi-ban/*` | Kênh người bán đầy đủ. Trang sản phẩm và nhân viên đang làm (API đã có) | [Giai đoạn 1 đến 3] |
 | Affiliate | `/affiliate/*` | Cổng affiliate | [Giai đoạn 3] |
-| Đối tác | `/doi-tac/*` | Cổng kho, dịch vụ, tài xế | [Giai đoạn 4] |
-| Cổng nội bộ | `/portal` | Lối vào cho nhân sự nội bộ và đưa về `webservice.gzv.one/workspace` | **[Hiện có, đang 404]**, phải có trang chuyển hướng hoặc bỏ liên kết |
+| Đối tác | `/doi-tac/*` | Cổng kho, dịch vụ, tài xế. Đăng ký đối tác đã có API (duyệt ở `/admin/market` tab Đối tác), form trên theme chưa có | [Giai đoạn 4] |
+| Cổng nội bộ | `/portal` | Lối vào cho nhân sự nội bộ và đưa về `webservice.gzv.one/workspace` | **[Hiện có]** hết 404 từ 14/12 (#428) |
 | Quản trị | `/admin/*` | Dashboard quản trị kinh doanh theo domain | **[Hoãn]** |
 
 ## Nguyên tắc giao diện

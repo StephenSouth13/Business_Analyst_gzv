@@ -8,7 +8,7 @@ gantt
   dateFormat  YYYY-MM-DD
   axisFormat  %m/%Y
   section GD0 Nen mong
-  Sua mo hinh du lieu, 404, don dep    :a0, 2026-12-15, 21d
+  Sua mo hinh du lieu, 404, don dep    :done, a0, 2026-12-14, 1d
   section GD1 San toi thieu
   Vai tro, nguoi ban, catalog, mua COD   :a1, after a0, 56d
   section GD2 Tien va sau ban
@@ -23,7 +23,7 @@ gantt
 
 | GĐ | Tên | Phạm vi | Cửa ra (nghiệm thu thật) |
 | --- | --- | --- | --- |
-| **0** | Nền móng | SAN-00: mô hình dữ liệu theo workspace, `/portal`, dọn shop mẫu, tài liệu | Tab tài khoản web đúng phạm vi, 404 hết, bảng mới và view admin sẵn |
+| **0** | Nền móng | SAN-00: mô hình dữ liệu theo workspace, `/portal`, dọn shop mẫu, tài liệu | Tab tài khoản web đúng phạm vi, 404 hết, bảng mới và view admin sẵn. **Gần xong 14/12**: mô hình dữ liệu, `/portal`, dọn shop đã lên production; còn kiểm bằng trình duyệt và view tổng hợp cho `/admin` |
 | **1** | Sàn tối thiểu (MVP pilot) | SAN-01 đến 05 cộng đặt hàng COD của SAN-06, SAN-11 cơ bản, SAN-12 | Ít nhất 5 shop thật đăng ký, được duyệt, đăng sản phẩm. Buyer đặt COD. Mọi trang sửa được trong bộ chỉnh sửa trên mobile |
 | **2** | Tiền và sau bán | VietQR, SAN-07 đến 10 | Chu kỳ đối soát đầu tiên chạy đủ, một lần rút tiền, một đổi trả, một khiếu nại, đối soát lệch 0 |
 | **3** | Tăng trưởng | SAN-13, 14, 15, 17 (Sheet, webhook), 18 | Chương trình affiliate có hoa hồng thật được chi. Quảng cáo có doanh thu đầu tiên. Một shop Mall được duyệt |
@@ -34,7 +34,7 @@ gantt
 
 | Cổng | Câu hỏi | Người quyết |
 | --- | --- | --- |
-| Trước GĐ1 | Mô hình dữ liệu đã đúng, không còn `mkt_*` chung dùng cho dev-store | Chủ sản phẩm |
+| Trước GĐ1 | Mô hình dữ liệu đã đúng, không còn `mkt_*` chung dùng cho dev-store. **Đạt về dữ liệu 14/12** (sàn theo `mkt_marketplaces`) | Chủ sản phẩm |
 | Trước GĐ2 | Có đối tác thanh toán và quy trình giữ tiền hộ hợp lệ | Chủ workspace, pháp chế |
 | Trước GĐ3 | KPI vận hành GĐ2 đạt ([07.1](../07-kpi-rui-ro/01-kpi.md)) | Chủ sản phẩm |
 | Trước mở công khai | Rà soát pháp lý, bảo mật, tải | Chủ workspace, hạ tầng |

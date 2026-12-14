@@ -6,7 +6,7 @@ Mức: **Cao / Trung bình / Thấp** = tích khả năng và tác động theo 
 
 | # | Rủi ro | Mức | Biện pháp | Chủ |
 | --- | --- | --- | --- | --- |
-| R1 | **Mô hình dữ liệu cũ `mkt_*` lệch** làm lộ hoặc trộn dữ liệu giữa workspace | Cao | Làm theo [05.3](../05-kien-truc-du-lieu-muc-tieu/03-lo-trinh-chuyen-doi.md). Test cô lập workspace là điều kiện DoD. Không bật kênh người bán cũ | Tech lead |
+| R1 | **Mô hình dữ liệu cũ `mkt_*` lệch** làm lộ hoặc trộn dữ liệu giữa workspace | Trung bình (giảm từ Cao sau #444, #449 ngày 14/12) | Làm theo [05.3](../05-kien-truc-du-lieu-muc-tieu/03-lo-trinh-chuyen-doi.md). Test cô lập workspace là điều kiện DoD. Không bật kênh người bán cũ | Tech lead |
 | R2 | **Nhận tiền hộ (trung gian thanh toán)**, quy định pháp lý | Cao | Tư vấn pháp lý trước GĐ2. Giai đoạn đầu: COD và chuyển khoản trực tiếp có đối soát, chưa giữ số dư lớn. Hợp đồng với đối tác thanh toán có phép | Chủ workspace, pháp chế |
 | R3 | **Gian lận người bán** (shop ảo, lừa đảo, rút tiền rồi biến mất) | Cao | KYC, giữ tiền 7 ngày, hạn mức rút shop mới, trùng CCCD/SĐT/ngân hàng, cảnh báo bất thường | Vận hành, tài chính |
 | R4 | **Hàng giả, hàng cấm, quảng cáo sai sự thật** (mỹ phẩm, thực phẩm chức năng) | Cao | Kiểm duyệt trước khi hiển thị, chứng nhận bắt buộc, Mall có hợp đồng ủy quyền, cam kết hoàn gấp bội, báo cáo nhanh | Pháp chế |
@@ -48,13 +48,18 @@ quadrantChart
   "R14 du lieu gia": [0.5, 0.35]
 ```
 
-## Rủi ro thực hiện ngay (đã quan sát)
+## Rủi ro thực hiện ngay (cập nhật 2026-12-14)
 
-1. Mô hình dữ liệu cũ lệch (R1), kênh người bán cũ đã merge nhưng tắt. **Không bật** cho tới khi làm lại.
-2. `/portal` trên dev-store lỗi 404.
-3. Shop mẫu và test lẫn vào tab Tài khoản web.
-4. Bộ chỉnh sửa Nâng cao khó dùng trên điện thoại.
-5. Sự cố kho GitHub: đã chuyển cho nhóm bảo mật và hạ tầng, nằm ngoài phạm vi mảng sàn nhưng ảnh hưởng toàn bộ kế hoạch phát hành.
+Đã xử lý trong ngày: mô hình dữ liệu lệch (R1, nay sàn theo `mkt_marketplaces` và shop có mã riêng), `/portal` 404, shop mẫu và test lẫn vào tab Tài khoản web (đã xóa, tab chỉ thấy shop của workspace mình).
+
+Còn mở:
+
+1. Giao diện mới **chưa kiểm bằng trình duyệt thật**. E2E 39/39 mới qua HTTP và DB.
+2. Theme thiếu form đăng ký đối tác, trang sản phẩm người bán, trang nhân viên shop.
+3. Theme `gzv-market` dùng chung cho dev-store (chế độ sàn) và store.gzv.one (một shop): mọi sửa theme phải kiểm hồi quy cả hai.
+4. Cột cũ `mkt_sellers.tenant_id` còn tồn tại, cần gỡ dần bằng PR riêng khi không còn mã dùng.
+5. Bộ chỉnh sửa Nâng cao khó dùng trên điện thoại.
+6. Sự cố kho GitHub: đã chuyển cho nhóm bảo mật và hạ tầng, nằm ngoài phạm vi mảng sàn nhưng ảnh hưởng toàn bộ kế hoạch phát hành.
 
 ## Rà soát
 

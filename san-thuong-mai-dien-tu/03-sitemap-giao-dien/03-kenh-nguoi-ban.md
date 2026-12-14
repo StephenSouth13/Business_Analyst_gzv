@@ -2,6 +2,8 @@
 
 Hiển thị theo quyền ([02.2 phần C](../02-vai-tro-phan-quyen/02-ma-tran-phan-quyen.md)). Mục nào thành viên không có quyền thì **ẩn hẳn khỏi menu** và máy chủ từ chối nếu gọi thẳng. Giao diện kênh người bán là phần **app của workspace** (có điều kiện đăng nhập), nhưng khung, màu, chữ thương hiệu theo cấu hình theme.
 
+> **Hiện trạng 2026-12-14:** API `/api/public/market/seller/manage` đã có (mở shop chờ duyệt, gửi sản phẩm và SKU chờ kiểm duyệt, quản lý nhân viên theo `mkt_shop_members`). Người bán là tài khoản web của workspace chủ sàn. Trên theme mới có form "Mở shop" ở `/seller`. Trang sản phẩm và trang nhân viên đang làm. Menu dưới đây là **[Mục tiêu]**.
+
 ## Menu
 
 ```text

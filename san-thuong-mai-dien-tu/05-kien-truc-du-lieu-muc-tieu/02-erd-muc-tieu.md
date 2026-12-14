@@ -1,6 +1,6 @@
 # 05.2 — ERD mục tiêu
 
-> **[Mục tiêu].** Tên bảng, cột là đề xuất để thiết kế, chưa tồn tại trong cơ sở dữ liệu. Chỉ liệt kê cột chính. Tên cuối cùng chốt khi viết migration.
+> **[Mục tiêu].** Tên bảng, cột là đề xuất để thiết kế. Phần đã làm dùng tên `mkt_*` khác, xem mục "Đối chiếu với bảng đang chạy" bên dưới. Chỉ liệt kê cột chính. Tên cuối cùng chốt khi viết migration.
 
 ## Danh tính và shop
 
@@ -88,6 +88,24 @@ erDiagram
 | Đối tác | `partners`, `partner_jobs`, `warehouse_receipts` | |
 | Tích hợp | `sheet_links` (theo workspace và shop), `webhooks`, `automation_flows` | |
 | Kiểm toán | `audit_log` (dùng chung nền tảng) | Chỉ thêm |
+
+## Đối chiếu với bảng đang chạy
+
+Từ 2026-12-14 sàn đi theo hướng **nâng cấp bảng `mkt_*` tại chỗ** thay vì tạo bảng mới cùng tên đề xuất. Ánh xạ:
+
+| Tên đề xuất ở trên | Bảng hoặc cột đang chạy | Trạng thái | PR |
+| --- | --- | --- | --- |
+| `marketplace_settings` | `mkt_marketplaces` (khóa `owner_tenant_id`, bật tắt từng sàn) | Có | #444, #462 |
+| `workspace_id` trên bảng sàn | `owner_tenant_id` trên sellers, products, orders, seller_orders, vouchers | Có | #444 |
+| `web_account_roles` | `customer_account_roles` | Có | #444 |
+| `shops` | `mkt_sellers` với khóa `id` riêng, `tenant_id` cũ cho phép trống | Có | #449 |
+| `shop_id` trên bảng con | `seller_id` trên 29 bảng con | Có | #449 |
+| `shop_members` | `mkt_shop_members` (owner, manager, staff, `permissions[]`, `can_view_cost`) | Có | #450 |
+| `products`, `product_versions`, `skus` | `mkt_products`, `mkt_product_versions`, `mkt_skus` | Có từ trước, nay gắn `seller_id` | #449 |
+| `orders`, `shop_orders`, `order_lines` | `mkt_orders`, `mkt_seller_orders`, `mkt_order_lines` | Có từ trước, nay gắn workspace | #444, #449 |
+| `vouchers` | bảng voucher của sàn, có `owner_tenant_id` | Có | #444 |
+| `partners` | Vai trò đối tác trong `customer_account_roles`, duyệt ở `/admin/market` | Có một phần | #462 |
+| `ledger_*`, `settlements`, `payouts`, `return_requests`, `disputes`, `commissions`, `ad_*` | Chưa có | Mục tiêu | |
 
 ## Hợp đồng đọc cho `/admin`
 

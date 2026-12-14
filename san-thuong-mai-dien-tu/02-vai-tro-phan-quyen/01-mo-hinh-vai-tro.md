@@ -59,6 +59,8 @@ Một tài khoản web có thể giữ **nhiều vai trò** (ví dụ vừa Buye
 | **Quản lý** | Các mục theo **cấu hình** do Quản lý tổng đặt. Tạo tài khoản **Nhân viên** trong phạm vi quyền của chính mình, không cấp vượt quyền | Nhân viên |
 | **Nhân viên** | **Chỉ các khu vực được cấp**, ví dụ: Đơn hàng, Sản phẩm, CSKH (chat, đánh giá, khiếu nại), Quảng cáo. Mặc định **ẩn giá vốn và dữ liệu nhạy cảm** | Không |
 
+> **Hiện trạng 2026-12-14 (#450):** ba cấp đã có ở dữ liệu: bảng `mkt_shop_members` với `owner` = Quản lý tổng, `manager` = Quản lý, `staff` = Nhân viên, cột `permissions[]` và `can_view_cost`. Vai trò hệ sinh thái lưu ở `customer_account_roles` (#444). Giao diện quản lý nhân viên trên theme đang làm.
+
 Quy tắc bất biến:
 
 1. Người dưới cấp không được cấp quyền cao hơn chính quyền mình có (không leo thang).

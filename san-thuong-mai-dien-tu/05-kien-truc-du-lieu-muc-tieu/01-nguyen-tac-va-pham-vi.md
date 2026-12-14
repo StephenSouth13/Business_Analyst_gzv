@@ -1,6 +1,6 @@
 # 05.1 — Nguyên tắc dữ liệu: sàn theo workspace
 
-> **[Mục tiêu]**, không phải mô tả hệ thống hiện tại. Hiện trạng ở [05.3](./03-lo-trinh-chuyen-doi.md).
+> Đây là **nguyên tắc đích**. Từ 2026-12-14 phần lớn nguyên tắc 1 đến 5 đã có trên production bằng cách nâng cấp các bảng `mkt_*` tại chỗ (`mkt_marketplaces`, `owner_tenant_id`, `mkt_sellers.id`, `customer_account_roles`, `mkt_shop_members`). Nguyên tắc 6 (sổ cái) chưa làm. Chi tiết ở [05.3](./03-lo-trinh-chuyen-doi.md).
 
 ## Mô hình mục tiêu
 
@@ -11,15 +11,15 @@ flowchart TB
     ADM["platform admin + audit"]
   end
   subgraph WS ["Mot workspace so huu theme san"]
-    MS["marketplace_settings: 1 dong moi workspace"]
-    WA["web_accounts: tai khoan web cua workspace"]
-    ROLE["web_account_roles: buyer, seller, affiliate, partner"]
-    SHOP["shops: thuoc workspace, do tai khoan web so huu"]
-    MEM["shop_members: tai khoan web + cap + pham vi quyen"]
-    PROD["products, product_versions, skus"]
-    ORD["orders (don me), shop_orders (don con), order_lines"]
-    FIN["ledger, payouts, settlements"]
-    MKT["vouchers, ad_orders, affiliate_links, commissions"]
+    MS["mkt_marketplaces: 1 dong moi workspace, da co"]
+    WA["customer_accounts: tai khoan web cua workspace"]
+    ROLE["customer_account_roles: buyer, seller, affiliate, partner, da co"]
+    SHOP["mkt_sellers: id rieng, thuoc workspace, da co"]
+    MEM["mkt_shop_members: cap + permissions, da co"]
+    PROD["mkt_products, mkt_product_versions, mkt_skus"]
+    ORD["mkt_orders don me, mkt_seller_orders don con, mkt_order_lines"]
+    FIN["ledger, payouts, settlements: chua co"]
+    MKT["vouchers da co owner_tenant_id; ads, affiliate links, commissions chua co"]
   end
   TEN --> MS
   WA --> ROLE
@@ -27,7 +27,7 @@ flowchart TB
   SHOP --> MEM
   SHOP --> PROD
   WA --> ORD
-  ORD --> ORDS["shop_orders"]
+  ORD --> ORDS["mkt_seller_orders"]
   SHOP --> ORDS
   ORDS --> FIN
   ADM -. "doc moi bang qua service role, ghi audit" .-> WS
