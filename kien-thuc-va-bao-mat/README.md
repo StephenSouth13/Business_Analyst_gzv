@@ -37,7 +37,7 @@ Bot **không** truy cập được database production của gzv-suite. Mọi k�
 | [02-lo-trinh-kien-thuc/03-thoi-dai-ai.md](./02-lo-trinh-kien-thuc/03-thoi-dai-ai.md) | Tầng 3: bảo mật LLM, quản trị agent, con người trong vòng lặp |
 | [02-lo-trinh-kien-thuc/04-theo-nganh.md](./02-lo-trinh-kien-thuc/04-theo-nganh.md) | Tầng 4: F&B, bán lẻ và TMĐT, giáo dục, sự kiện và vé, lưu trú |
 | [02-lo-trinh-kien-thuc/05-lo-trinh-30-60-90-anh-long.md](./02-lo-trinh-kien-thuc/05-lo-trinh-30-60-90-anh-long.md) | Lộ trình 30/60/90 ngày riêng cho anh Long (CTO, builder, BA, sinh viên UEH) |
-| [03-thu-vien-theo-vai-tro/README.md](./03-thu-vien-theo-vai-tro/README.md) | 11 vai trò: UI/UX, Frontend, Backend, Solution Architect, BA, QA, DevOps/SRE, Security, PM, Data/AI, CSKH/Sales |
+| [03-thu-vien-theo-vai-tro/README.md](./03-thu-vien-theo-vai-tro/README.md) | 12 vai trò: UI/UX, Frontend, Backend, Solution Architect, BA, QA, DevOps/SRE, Security, PM, Data/AI, CSKH/Sales, FDE (kỹ sư triển khai tại khách) |
 | [04-nguon-tham-khao.md](./04-nguon-tham-khao.md) | Danh sách link đã kiểm mở được ngày 14/12/2026 |
 
 ## Đọc theo thứ tự
@@ -57,3 +57,4 @@ Theo [Business_Analyst/12-quy-tac-bao-tri-tai-lieu.md](../Business_Analyst/12-qu
 | Ngày | Commit gzv-suite | Ghi chú |
 | --- | --- | --- |
 | 2026-12-14 | `96dd232e` | Bản đầu |
+| 2026-12-14 | `96dd232e` | Thêm vai trò 12: FDE (Forward Deployed Engineer), theo video https://www.youtube.com/watch?v=1auRP7Q3NN4 (đọc phụ đề) |

@@ -34,6 +34,7 @@ Mỗi file có 7 phần:
 | 9 | Product / Project Manager | [09-product-project-manager.md](./09-product-project-manager.md) |
 | 10 | Data / AI Engineer | [10-data-ai.md](./10-data-ai.md) |
 | 11 | CSKH / Sales / Onboarding (không cần kỹ thuật) | [11-cskh-sales-onboarding.md](./11-cskh-sales-onboarding.md) |
+| 12 | FDE: Forward Deployed Engineer, kỹ sư triển khai gzv-suite tại khách (mới, 14/12) | [12-fde.md](./12-fde.md) |
 
 ## Điều ai cũng phải biết (đọc trước file vai trò)
 
@@ -47,15 +48,16 @@ Mỗi file có 7 phần:
 
 ## Ma trận trách nhiệm bảo mật (tóm tắt)
 
-| Việc | UI/UX | FE | BE | SA | BA | QA | DevOps | Sec | PM | Data/AI | CSKH |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Kiểm quyền ở server | | C | **R** | A | C | V | | V | | C | |
-| Làm sạch HTML / theme | C | **R** | R | A | | V | | V | | | |
-| Toàn vẹn tiền | C | C | **R** | A | R | V | | V | I | | I |
-| Bí mật và khóa | | | R | C | | | **R** | A | | R | |
-| Backup / DR | | | C | A | | V | **R** | C | I | | |
-| Dữ liệu cá nhân (Luật 91/2025) | R | R | R | C | **R** | V | | A | R | R | R |
-| AI / agent | C | C | R | A | C | V | | V | C | **R** | I |
-| Phishing / xác minh khách | | | | | | | | C | | | **R** |
+| Việc | UI/UX | FE | BE | SA | BA | QA | DevOps | Sec | PM | Data/AI | CSKH | FDE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Kiểm quyền ở server | | C | **R** | A | C | V | | V | | C | | |
+| Làm sạch HTML / theme | C | **R** | R | A | | V | | V | | | | C |
+| Toàn vẹn tiền | C | C | **R** | A | R | V | | V | I | | I | V |
+| Bí mật và khóa | | | R | C | | | **R** | A | | R | | R |
+| Backup / DR | | | C | A | | V | **R** | C | I | | | |
+| Dữ liệu cá nhân (Luật 91/2025) | R | R | R | C | **R** | V | | A | R | R | R | R |
+| AI / agent | C | C | R | A | C | V | | V | C | **R** | I | C |
+| Phishing / xác minh khách | | | | | | | | C | | | **R** | R |
+| Triển khai tại khách, tích hợp, bàn giao | C | C | C | A | C | V | C | C | I | C | R | **R** |
 
 R = làm, A = chịu trách nhiệm cuối, C = góp ý, V = kiểm chứng, I = được báo.

@@ -163,6 +163,22 @@ Mọi link dưới đây được bot mở bằng HTTP ngày **2026-12-14** và 
 - https://roadmap.sh/software-architect
 - https://roadmap.sh/ux-design
 
+## FDE (Forward Deployed Engineer)
+
+- https://www.youtube.com/watch?v=1auRP7Q3NN4 (video nguồn; bot đọc phụ đề tiếng Việt, không xem)
+- https://job-boards.greenhouse.io/anthropic/jobs/5302966008
+- https://openai.com/careers/search/?team=forward-deployed-engineering
+- https://openai.com/careers/forward-deployed-engineer-london-london-uk/
+- https://www.palantir.com/careers/
+- https://a16z.com/services-led-growth/
+- https://a16z.com/the-palantirization-of-everything/
+- https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers
+- https://modelcontextprotocol.io/
+- https://modelcontextprotocol.io/docs/learn/architecture
+- https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
+- https://academy.claude.com/courses/introduction-to-model-context-protocol
+- https://academy.claude.com/courses/introduction-to-agent-skills
+
 ## Link đã thử nhưng không đưa vào
 
 Các link sau không mở được từ máy kiểm lúc thử, nên không đưa vào tài liệu:
@@ -171,3 +187,6 @@ Các link sau không mở được từ máy kiểm lúc thử, nên không đư
 - Trang tài liệu MoMo `developers.momo.vn/v3/docs/...`: không kết nối được. Tra trực tiếp trên cổng nhà phát triển MoMo.
 - `cloudflare.com/learning`: trả 403. Mở bằng trình duyệt có thể vẫn được.
 - `ncsc.gov.vn`, `khonggianmang.vn`: không kết nối được.
+- Báo cáo Gartner về FDE (`gartner.com/en/documents/8287721`): trả 403, cần tài khoản trả phí.
+- Hai bài trên `blog.palantir.com` về vai FDE: trả 403.
+- `nabeelqu.co/reflections-on-palantir`: trả 429 lúc kiểm.
